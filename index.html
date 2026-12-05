@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d11">
+<title>RisPortal — IDE для Telegram-ботов</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="icon" aria-label="Открыть меню"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <span class="brand">RisPortal</span>
+  <button id="runBtn" class="run"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>Run</button>
+</header>
+
+<main class="ide">
+  <div class="filebar"><span class="tab">main.py</span><span class="spacer"></span>
+    <button id="fsDown" class="mini" aria-label="Уменьшить шрифт">A−</button>
+    <button id="fsUp" class="mini" aria-label="Увеличить шрифт">A+</button></div>
+  <div id="scroller" class="scroller"><div class="inner">
+    <div id="gutter" class="gutter" aria-hidden="true"></div>
+    <div class="code"><div id="errBand" class="errband" hidden></div>
+      <pre id="hl" aria-hidden="true"></pre>
+      <textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Редактор кода main.py"></textarea>
+    </div></div></div>
+</main>
+
+<footer class="foot">by Shapk из <a href="https://t.me/Ris_Company" target="_blank" rel="noopener">RisCompany</a></footer>
+
+<div id="scrim" class="scrim"></div>
+<nav id="drawer" class="drawer" aria-label="Меню">
+  <div class="drawer-head"><b>RisPortal</b><span>IDE для Telegram-ботов</span></div>
+  <button data-win="terminal">Terminal</button>
+  <button data-win="pip">PIP</button>
+  <button data-win="host">Ris Host</button>
+</nav>
+
+<section id="win-terminal" class="win" hidden>
+  <div class="win-head"><span class="title">Terminal</span>
+    <button id="termClear" class="mini">Очистить</button>
+    <button class="icon" data-close="terminal" aria-label="Закрыть">✕</button></div>
+  <div id="termOut" class="out"></div>
+  <form id="termForm" class="termline"><span>$</span><input id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Команда"></form>
+</section>
+
+<section id="win-pip" class="win" hidden>
+  <div class="win-head"><span class="title">PIP</span><button class="icon" data-close="pip" aria-label="Закрыть">✕</button></div>
+  <div class="out"><div class="err">В данной версии PIP не работает. Установка пакетов пока недоступна.</div></div>
+</section>
+
+<section id="win-host" class="win" hidden>
+  <div class="win-head"><span class="title">Ris Host</span><button class="icon" data-close="host" aria-label="Закрыть">✕</button></div>
+  <div class="out host"><p class="big">В разработке...</p><p>Следить за разработкой:</p>
+    <p><a href="https://t.me/Ris_Company" target="_blank" rel="noopener">https://t.me/Ris_Company</a></p></div>
+</section>
+
+<section id="win-run" class="win sheet" hidden>
+  <div class="win-head"><span class="title">Run · main.py</span><span id="runState" class="chip">—</span>
+    <button class="icon" data-close="run" aria-label="Закрыть консоль">✕</button></div>
+  <div id="runOut" class="out"></div>
+</section>
+
+<script type="module" src="main.js"></script>
+<script>document.getElementById("scroller").addEventListener("click",function(){document.getElementById("ta").focus();});</script>
+</body>
+</html>
